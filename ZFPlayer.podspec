@@ -45,8 +45,6 @@ Pod::Spec.new do |s|
         ijkplayer.source_files = 'ZFPlayer/Classes/ijkplayer/*.{h,m}'
         ijkplayer.public_header_files = 'ZFPlayer/Classes/ijkplayer/*.h'
         ijkplayer.dependency 'ZFPlayer/Core'
-        # 🔥 更新为最新的 beta 版本 podspec
-        ijkplayer.dependency 'IJKMediaFramework', :podspec => 'https://github.com/debugly/ijkplayer/releases/download/k0.8.9-beta-260910182439/IJKMediaFramework.spec.json'
     end
     
 end
