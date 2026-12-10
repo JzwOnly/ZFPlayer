@@ -45,7 +45,13 @@ Pod::Spec.new do |s|
         ijkplayer.source_files = 'ZFPlayer/Classes/ijkplayer/*.{h,m}'
         ijkplayer.public_header_files = 'ZFPlayer/Classes/ijkplayer/*.h'
         ijkplayer.dependency 'ZFPlayer/Core'
-        ijkplayer.dependency 'IJKMediaFramework'
+        # ✅ 1. 告诉 CocoaPods 这是一个本地打包的框架
+        ijkplayer.vendored_frameworks = 'IJKMediaFramework.xcframework'
+        
+        # ✅ 2. 解决之前遇到的头文件报错问题
+        ijkplayer.pod_target_xcconfig = {
+            'CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES' => 'YES'
+        }
     end
     
 end
